@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money After 55 – YouTube AI Prompt Generator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B2F5E;
+    --navy-dark: #142248;
+    --green: #4A9B3F;
+    --green-light: #5DB352;
+    --green-bright: #6EC95F;
+    --white: #ffffff;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --border: #d0dbe8;
+    --text: #1a1a2e;
+    --muted: #5a6a7e;
+    --input-bg: #f7f9fc;
+  }
+
+  body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-circle {
+    width: 72px; height: 72px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .logo-circle svg { width: 48px; height: 48px; }
+  .header-text h1 {
+    font-size: 28px; font-weight: 800; color: var(--white);
+    line-height: 1.1;
+  }
+  .header-text h1 span { color: var(--green-bright); }
+  .header-text .tagline {
+    font-size: 13px; color: rgba(255,255,255,0.75);
+    margin-top: 4px; font-style: italic;
+  }
+  .header-text .subtitle {
+    font-size: 14px; color: rgba(255,255,255,0.9);
+    margin-top: 6px;
+  }
+  .header-accent {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--green-bright), var(--green));
+  }
+
+  /* CONTAINER */
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+  /* INTRO BADGE */
+  .intro-badge {
+    background: var(--navy);
+    color: var(--white);
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .intro-badge span { color: var(--green-bright); }
+
+  /* INPUT CARD */
+  .input-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(27,47,94,0.07);
+  }
+  .input-card h2 {
+    font-size: 18px; font-weight: 700; margin-bottom: 6px; color: var(--navy);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .input-card .card-sub {
+    font-size: 13px; color: var(--muted); margin-bottom: 20px;
+  }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:600px){ .fields { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 12px; font-weight: 700; color: var(--navy);
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .field input, .field textarea {
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .field input:focus, .field textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(74,155,63,0.12);
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .field.full { grid-column: 1 / -1; }
+
+  .generate-btn {
+    margin-top: 20px;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    padding: 13px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .generate-btn:hover { background: var(--green-light); transform: translateY(-1px); }
+  .generate-btn:active { transform: translateY(0); }
+
+  /* PROMPTS SECTION */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+  }
+  .section-title {
+    font-size: 22px; font-weight: 800; color: var(--navy);
+    border-left: 4px solid var(--green); padding-left: 12px;
+  }
+  .prompt-count {
+    background: var(--green);
+    color: var(--white);
+    font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+  }
+
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .filter-btn {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-btn.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+  /* CATEGORY */
+  .category { margin-bottom: 36px; }
+  .category-label {
+    font-size: 11px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .category-label::after {
+    content: '';
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* PROMPT CARD */
+  .prompt-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 6px rgba(27,47,94,0.05);
+    transition: box-shadow 0.2s;
+  }
+  .prompt-card:hover { box-shadow: 0 4px 16px rgba(27,47,94,0.1); }
+  .prompt-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .prompt-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .prompt-card .num {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+  }
+  .prompt-card .why {
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 12px; line-height: 1.5;
+    padding: 8px 12px;
+    background: #f0f6ee;
+    border-left: 3px solid var(--green);
+    border-radius: 0 6px 6px 0;
+  }
+  .prompt-text {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    color: #2d3748;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .copy-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { border-color: var(--green); color: var(--green); }
+  .copy-btn.copied { border-color: var(--green); color: var(--green); background: #f0f6ee; }
+
+  #prompts-section { display: none; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 48px;
+  }
+  footer strong { color: var(--green-bright); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-circle">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="23" fill="#1B2F5E" stroke="#4A9B3F" stroke-width="2"/>
+        <rect x="8" y="28" width="5" height="10" rx="1" fill="#4A9B3F"/>
+        <rect x="15" y="22" width="5" height="16" rx="1" fill="#4A9B3F"/>
+        <rect x="22" y="16" width="5" height="22" rx="1" fill="#6EC95F"/>
+        <polyline points="8,30 15,24 22,18 32,12" stroke="#6EC95F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <polygon points="32,12 38,10 36,16" fill="#6EC95F"/>
+        <text x="33" y="36" font-size="11" fill="white" font-weight="bold" font-family="Arial">$</text>
+        <path d="M12 38 Q10 30 18 28 Q16 36 12 38Z" fill="#4A9B3F"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>MONEY AFTER <span>55</span></h1>
+      <div class="tagline">Smart Ways to Earn More. Live More. Worry Less.</div>
+      <div class="subtitle">YouTube AI Prompt Generator — 40 ready-to-use prompts for any channel</div>
+    </div>
+  </div>
+  <div class="header-accent"></div>
+</header>
+
+<div class="container">
+
+  <div class="intro-badge">
+    ✦ <span>40 AI Prompts</span> &nbsp;·&nbsp; Fill in your details once &nbsp;·&nbsp; Copy & paste into any AI tool
+  </div>
+
+  <div class="input-card">
+    <h2>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2F5E" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      Your Channel Details
+    </h2>
+    <p class="card-sub">Fill in your information once — we'll instantly personalize all 40 prompts for your channel.</p>
+    <div class="fields">
+      <div class="field">
+        <label>Your Niche</label>
+        <input type="text" id="niche" placeholder="e.g. Personal Finance, Fitness, Woodworking">
+      </div>
+      <div class="field">
+        <label>Target Audience</label>
+        <input type="text" id="audience" placeholder="e.g. Beginners aged 30–50 interested in saving money">
+      </div>
+      <div class="field">
+        <label>Channel Goal</label>
+        <input type="text" id="goal" placeholder="e.g. Reach 10K subscribers in 12 months">
+      </div>
+      <div class="field">
+        <label>Channel Name</label>
+        <input type="text" id="channelName" placeholder="e.g. ThriftWise, FitOver40, HomeFixPro">
+      </div>
+      <div class="field">
+        <label>Content Style / Tone</label>
+        <input type="text" id="tone" placeholder="e.g. Educational, casual, motivational, entertaining">
+      </div>
+      <div class="field">
+        <label>Upload Frequency</label>
+        <input type="text" id="frequency" placeholder="e.g. Once a week, 2x per week">
+      </div>
+      <div class="field full">
+        <label>Additional Context (optional)</label>
+        <textarea id="context" placeholder="e.g. I'm a retired teacher. My competitors are channels like X and Y. I want to focus on simple, beginner-friendly content..."></textarea>
+      </div>
+    </div>
+    <button class="generate-btn" onclick="generatePrompts()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Generate All 40 Prompts
+    </button>
+  </div>
+
+  <div id="prompts-section">
+    <div class="section-header">
+      <div class="section-title">Your 40 AI Prompts</div>
+      <div class="prompt-count">40 Prompts Ready</div>
+    </div>
+
+    <div class="controls" id="filter-controls">
+      <button class="filter-btn active" onclick="filterCategory('all', this)">All 40</button>
+      <button class="filter-btn" onclick="filterCategory('strategy', this)">📋 Strategy</button>
+      <button class="filter-btn" onclick="filterCategory('branding', this)">🎨 Branding</button>
+      <button class="filter-btn" onclick="filterCategory('content', this)">🎬 Content</button>
+      <button class="filter-btn" onclick="filterCategory('seo', this)">🔍 SEO</button>
+      <button class="filter-btn" onclick="filterCategory('growth', this)">📈 Growth</button>
+    </div>
+
+    <div id="prompts-output"></div>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Money After 55</strong> &nbsp;·&nbsp; Smart Ways to Earn More. Live More. Worry Less. &nbsp;·&nbsp; YouTube AI Prompt Generator
+</footer>
+
+<script>
+const templates = [
+  { num: 1, title: "Goal Setting", category: "strategy", why: "Creates a clear direction so every video supports the overall mission.", prompt: `I want to start a YouTube channel in the [NICHE] space. My target audience is [AUDIENCE]. My overarching goal is [GOAL]. Please help me define:
+1. A clear channel mission statement (1–2 sentences)
+2. 3–5 long-term goals for the channel over the next 12–24 months
+3. Key milestones to hit at 3, 6, and 12 months
+4. How to measure success beyond just subscriber count
+5. A simple one-paragraph vision statement I can refer back to` },
+
+  { num: 2, title: "Finding a Niche", category: "strategy", why: "Helps identify subjects with strong audience demand and growth potential.", prompt: `I'm interested in creating content in the [NICHE] space for [AUDIENCE]. Please help me:
+1. Identify 5–10 sub-niches with strong audience demand and lower competition
+2. Explain why each sub-niche has growth potential
+3. Highlight which sub-niches best match my channel goal: [GOAL]
+4. Suggest 3 content angles that are underserved on YouTube right now
+5. Recommend which sub-niche I should start with and why` },
+
+  { num: 3, title: "Audience Research", category: "strategy", why: "Makes it easier to create videos your ideal audience actually wants to watch.", prompt: `My YouTube channel is focused on [NICHE] and my target audience is [AUDIENCE]. Please create a detailed viewer persona that includes:
+1. Demographics (age range, gender split, location, income level)
+2. Top 5 interests and hobbies
+3. Biggest pain points and frustrations related to [NICHE]
+4. Goals and aspirations they have
+5. Where they spend time online and what other channels they watch
+6. What type of content they prefer (tutorials, vlogs, reviews, etc.)
+7. The #1 reason they would subscribe to my channel` },
+
+  { num: 4, title: "Competitor Analysis", category: "strategy", why: "Shows what works in your niche and reveals opportunities to stand out.", prompt: `I'm building a YouTube channel in the [NICHE] space targeting [AUDIENCE]. Please help me analyze the competitive landscape:
+1. What types of channels dominate this niche and what do they do well?
+2. What are the most common weaknesses or gaps in content for this niche?
+3. What content formats are overused and which are underused?
+4. What would make a new channel stand out from established ones?
+5. What are 3 content angles a new creator could own in this niche?
+6. Based on the niche, what posting frequency do top channels use?` },
+
+  { num: 5, title: "Channel Name", category: "branding", why: "Helps create a professional identity that's easy to remember.", prompt: `I'm launching a YouTube channel in the [NICHE] niche targeting [AUDIENCE]. My channel style is [TONE]. Please brainstorm:
+1. 10 unique, memorable, and brandable channel name ideas
+2. Explain the meaning and appeal of each name
+3. Check which names would work well as a URL and @handle
+4. Suggest 3 favorite picks and explain why they stand out
+5. Give me tips on what makes a great YouTube channel name in this niche` },
+
+  { num: 6, title: "Branding Strategy", category: "branding", why: "Creates a recognizable identity that viewers will remember.", prompt: `My YouTube channel is called [CHANNEL NAME] in the [NICHE] niche. My audience is [AUDIENCE] and my tone is [TONE]. Please create a full branding guide including:
+1. A suggested color palette (primary, secondary, accent) with hex codes
+2. Recommended font pairings (headline + body)
+3. Brand personality traits (3–5 adjectives)
+4. Tone of voice guide (how I should speak in videos and captions)
+5. Visual style direction (minimalist, bold, playful, etc.)
+6. Brand do's and don'ts to maintain consistency` },
+
+  { num: 7, title: "Logo Creation", category: "branding", why: "Produces a professional-looking logo even without design experience.", prompt: `I need logo concepts for my YouTube channel [CHANNEL NAME] in the [NICHE] space. My brand tone is [TONE] and my audience is [AUDIENCE]. Please provide:
+1. 3 distinct logo concept directions with descriptions
+2. What symbols, icons, or imagery would work well
+3. Color and font recommendations for each concept
+4. A detailed image prompt I can use in an AI image generator (like Midjourney or DALL·E) for each concept
+5. Tips on what makes a YouTube logo work at small sizes (like the channel icon)` },
+
+  { num: 8, title: "Banner Design", category: "branding", why: "Gives your channel a polished, trustworthy appearance.", prompt: `I need a YouTube channel banner for [CHANNEL NAME] in the [NICHE] niche. My audience is [AUDIENCE] and my brand tone is [TONE]. Please help me:
+1. Describe 3 banner layout concepts
+2. Suggest a tagline or value proposition to include on the banner
+3. Recommend what imagery, colors, and typography to use
+4. Write a detailed AI image generation prompt for each concept
+5. Explain what information to include (upload schedule, social handles, etc.)
+6. Give tips on sizing and making it look great on desktop and mobile` },
+
+  { num: 9, title: "Channel Description", category: "seo", why: "Helps YouTube understand your channel and informs new visitors.", prompt: `Write an SEO-optimized YouTube channel description for [CHANNEL NAME] in the [NICHE] niche. My target audience is [AUDIENCE] and my channel goal is [GOAL]. The description should:
+1. Open with a strong hook in the first 2 sentences
+2. Clearly explain what the channel is about and who it's for
+3. Include a list of topics or video types viewers can expect
+4. Mention upload frequency: [FREQUENCY]
+5. Include a call to action to subscribe
+6. Naturally incorporate relevant keywords for the [NICHE] niche
+7. Be between 200–400 words` },
+
+  { num: 10, title: "Channel Keywords", category: "seo", why: "Provides additional context for YouTube about your channel's topic.", prompt: `My YouTube channel [CHANNEL NAME] covers [NICHE] content for [AUDIENCE]. Please suggest:
+1. 15–20 channel-level keywords that accurately describe my content
+2. Include a mix of broad keywords and more specific long-tail terms
+3. Explain why each keyword is relevant to my channel
+4. Identify which keywords have the best search potential for this niche
+5. Format the final list as a comma-separated set ready to paste into YouTube Studio` },
+
+  { num: 11, title: "Handle Selection", category: "branding", why: "Makes your channel easier to find and keeps branding consistent.", prompt: `I need a YouTube @handle for my channel [CHANNEL NAME] in the [NICHE] niche. My audience is [AUDIENCE]. Please:
+1. Generate 15 unique @handle options that are short, memorable, and on-brand
+2. Explain the appeal of each one
+3. Flag which ones are most likely to be available (no special characters, under 30 chars)
+4. Suggest my top 3 picks with reasoning
+5. Give tips on what makes a great YouTube handle` },
+
+  { num: 12, title: "Content Strategy", category: "content", why: "Eliminates creator's block and creates a long-term content roadmap.", prompt: `I run a YouTube channel called [CHANNEL NAME] in the [NICHE] niche targeting [AUDIENCE]. My channel goal is [GOAL]. Please generate:
+1. 50 video ideas organized into logical topic groups
+2. A mix of evergreen, trending, and seasonal ideas
+3. For each idea, suggest whether it's best as a long-form video, Short, or series
+4. Highlight the top 10 ideas to start with and explain why
+5. Suggest which ideas could go viral or attract new subscribers quickly` },
+
+  { num: 13, title: "Content Pillars", category: "content", why: "Keeps your channel focused and builds authority in your niche.", prompt: `My YouTube channel [CHANNEL NAME] covers [NICHE] for [AUDIENCE]. Please help me define my content pillars:
+1. Suggest 3–5 main content categories (pillars) that cover my niche
+2. For each pillar, provide a description and 5 example video ideas
+3. Explain how each pillar serves my channel goal: [GOAL]
+4. Recommend a content mix ratio (e.g. 40% pillar A, 30% pillar B, etc.)
+5. Suggest how to balance educational, entertaining, and promotional content` },
+
+  { num: 14, title: "Video Series Planning", category: "content", why: "Encourages viewers to return for future episodes.", prompt: `I run a [NICHE] YouTube channel called [CHANNEL NAME] targeting [AUDIENCE]. Please help me design recurring video series:
+1. Suggest 5 series concepts with names and descriptions
+2. Explain how each series would keep viewers coming back
+3. Recommend episode length and format for each series
+4. Suggest how often each series should run
+5. Write a short trailer script idea for one of the series
+6. Explain how to organize each series as a playlist` },
+
+  { num: 15, title: "Publishing Schedule", category: "strategy", why: "Helps maintain consistency, which is important for audience growth.", prompt: `I want to publish YouTube content [FREQUENCY] for my [NICHE] channel targeting [AUDIENCE]. My channel goal is [GOAL]. Please help me:
+1. Build a realistic weekly/monthly upload calendar
+2. Suggest the best days and times to post for my audience
+3. Create a content workflow timeline (research → script → film → edit → upload)
+4. Recommend how to batch content to stay ahead of schedule
+5. Suggest what to do if I miss an upload to stay on track
+6. Give me a 30-day launch plan for starting the channel` },
+
+  { num: 16, title: "Keyword Research", category: "seo", why: "Helps create videos that match what viewers are searching for.", prompt: `I create [NICHE] content on YouTube for [AUDIENCE]. Please help me with keyword research:
+1. List 20 high-value search terms my audience uses on YouTube
+2. Include a mix of high-volume and lower-competition keywords
+3. Suggest 10 long-tail keyword phrases ideal for new channels
+4. Group keywords into topic clusters I can build video series around
+5. Recommend which keywords to prioritize in my first 10 videos
+6. Explain how to naturally use keywords in titles, descriptions, and scripts` },
+
+  { num: 17, title: "Video Titles", category: "seo", why: "Improves the chances that people will click your videos.", prompt: `I'm creating a video about [VIDEO TOPIC] for my [NICHE] YouTube channel. My audience is [AUDIENCE]. Please generate:
+1. 10 title options that are compelling, searchable, and click-worthy
+2. Include a mix of: how-to, listicle, question-based, and curiosity-gap titles
+3. Identify which titles prioritize SEO vs. click-through rate
+4. Highlight the top 3 titles and explain why they work
+5. Show me which keywords are naturally included in each title
+6. Give me a formula I can reuse for future titles in this niche` },
+
+  { num: 18, title: "Thumbnail Ideas", category: "content", why: "Increases click-through rates with more eye-catching designs.", prompt: `I need YouTube thumbnail concepts for a video titled [VIDEO TITLE] on my [NICHE] channel. My audience is [AUDIENCE] and brand tone is [TONE]. Please provide:
+1. 5 thumbnail concept descriptions with layout and composition details
+2. Recommended text overlay (3–5 words max per concept)
+3. Color and contrast recommendations that match my brand
+4. Facial expression or subject suggestions for each concept
+5. A detailed AI image generation prompt for each concept
+6. Tips on what makes thumbnails perform well in my niche` },
+
+  { num: 19, title: "Script Writing", category: "content", why: "Saves writing time while improving structure and flow.", prompt: `Write a YouTube video script for my [NICHE] channel. The video is about [VIDEO TOPIC] and targets [AUDIENCE]. My tone is [TONE]. The video should be approximately [LENGTH] minutes. Please include:
+1. A strong hook in the first 30 seconds
+2. A clear intro that sets up what the viewer will learn
+3. The main body broken into 3–5 sections with clear transitions
+4. Specific examples, stats, or stories to support each point
+5. A natural call to action at the end
+6. [B-roll suggestions in brackets where relevant]` },
+
+  { num: 20, title: "Video Hooks", category: "content", why: "Keeps viewers from clicking away early in the video.", prompt: `I need powerful opening hooks for a YouTube video about [VIDEO TOPIC] targeting [AUDIENCE] in the [NICHE] niche. My tone is [TONE]. Please write:
+1. 10 different hook options using varied approaches:
+   - Shocking stat or fact
+   - Bold contrarian statement
+   - Relatable problem or pain point
+   - Intriguing question
+   - Story teaser
+2. Keep each hook under 30 seconds when spoken aloud
+3. Explain the psychological trigger each hook uses
+4. Recommend your top 3 and explain why they would perform best` },
+
+  { num: 21, title: "Storytelling", category: "content", why: "Makes videos more engaging and easier to follow.", prompt: `I have a rough outline for a [NICHE] YouTube video about [VIDEO TOPIC] for [AUDIENCE]. Please help improve the storytelling:
+1. Suggest a narrative arc or story structure for the video
+2. Recommend where to add personal stories or relatable examples
+3. Identify where pacing might drag and how to tighten it
+4. Suggest transition phrases between sections
+5. Recommend how to build tension or curiosity throughout the video
+6. Give me 3 storytelling techniques that work especially well in the [NICHE] niche` },
+
+  { num: 22, title: "Calls to Action", category: "content", why: "Encourages engagement without sounding overly promotional.", prompt: `I need natural, effective calls to action for my [NICHE] YouTube videos targeting [AUDIENCE]. My channel goal is [GOAL]. Please create:
+1. 5 subscribe CTAs that feel natural and not pushy
+2. 5 like CTAs tied to specific reasons (e.g. "if this helped you...")
+3. 5 comment CTAs with specific questions to drive discussion
+4. 2 end-of-video CTAs directing viewers to another video or playlist
+5. Tips on where to place CTAs in a video for maximum effectiveness
+6. One CTA script I can use as my standard outro` },
+
+  { num: 23, title: "Video Descriptions", category: "seo", why: "Improves organization and provides useful information for viewers.", prompt: `Write a full YouTube video description for a video titled [VIDEO TITLE] on my [NICHE] channel targeting [AUDIENCE]. The video covers [BRIEF SUMMARY]. Please include:
+1. A compelling first 2–3 sentences (visible before "Show More")
+2. A paragraph summary of what the video covers
+3. A list of key points or timestamps (use placeholder times)
+4. Relevant links section (subscribe link, social media, resources mentioned)
+5. A section of naturally integrated keywords
+6. A brief channel description at the bottom
+7. Total length: 200–350 words` },
+
+  { num: 24, title: "Chapters", category: "seo", why: "Makes longer videos easier to navigate.", prompt: `I have a YouTube video about [VIDEO TOPIC] for my [NICHE] channel. The video is approximately [LENGTH] minutes long and covers [BRIEF OUTLINE]. Please:
+1. Suggest 6–10 logical chapter breaks with descriptive titles
+2. Estimate approximate timestamps for each chapter
+3. Make chapter titles keyword-friendly and descriptive
+4. Ensure the intro chapter is labeled "0:00 – Intro" or similar
+5. Give tips on writing chapter titles that encourage viewers to jump to sections
+6. Format everything ready to paste directly into the YouTube description` },
+
+  { num: 25, title: "Tags", category: "seo", why: "Adds supplemental context to help YouTube categorize the video.", prompt: `Generate YouTube tags for a video titled [VIDEO TITLE] on my [NICHE] channel. The video is about [VIDEO TOPIC] and targets [AUDIENCE]. Please provide:
+1. 20–30 relevant tags including:
+   - Exact match tags (same as title)
+   - Broad niche tags
+   - Long-tail specific tags
+   - Related topic tags
+2. Organize tags from most to least specific
+3. Format as a comma-separated list ready to paste into YouTube Studio
+4. Explain the tagging strategy used` },
+
+  { num: 26, title: "Hashtags", category: "seo", why: "Can help categorize content and improve discoverability.", prompt: `Suggest hashtags for a YouTube video titled [VIDEO TITLE] in the [NICHE] niche. Please provide:
+1. 3–5 highly relevant hashtags for the video topic
+2. Include 1 broad niche hashtag, 1–2 topic-specific hashtags, and 1 branded hashtag idea
+3. Explain how YouTube uses hashtags vs. how Instagram uses them
+4. Recommend where to place hashtags in the description
+5. List hashtags I should use consistently across all my [NICHE] videos` },
+
+  { num: 27, title: "Playlist Organization", category: "content", why: "Encourages viewers to continue watching multiple videos.", prompt: `I run a [NICHE] YouTube channel called [CHANNEL NAME] targeting [AUDIENCE]. I have videos on [LIST TOPICS]. Please help me:
+1. Group my videos into 5–8 logical playlists
+2. Suggest a name and description for each playlist
+3. Recommend what order to arrange videos within each playlist
+4. Suggest an SEO-friendly playlist title and description
+5. Explain how playlist structure can improve watch time and session duration
+6. Recommend a "Start Here" playlist for new viewers` },
+
+  { num: 28, title: "End Screens", category: "growth", why: "Increases watch time and keeps viewers on your channel.", prompt: `I just finished a YouTube video about [VIDEO TOPIC] on my [NICHE] channel for [AUDIENCE]. Please help me plan the end screen:
+1. Recommend 2–3 videos or playlists to feature and explain why
+2. Suggest end screen copy/text to encourage clicks
+3. Write a 20–30 second end screen outro script
+4. Recommend whether to show a subscribe button, video, or playlist card
+5. Give tips on positioning end screen elements for maximum clicks
+6. Suggest a consistent end screen template I can reuse for all videos` },
+
+  { num: 29, title: "Cards", category: "growth", why: "Creates smoother viewing paths between related content.", prompt: `I have a YouTube video about [VIDEO TOPIC] on my [NICHE] channel. It references topics including [RELATED TOPICS]. Please help me:
+1. Identify 3–5 moments in the video where a card would be most useful
+2. Recommend what to link at each moment (specific video, playlist, or poll)
+3. Write the card teaser text (under 30 characters) for each
+4. Explain how cards can reduce drop-off at key moments
+5. Suggest a card strategy for keeping viewers in the [NICHE] content loop` },
+
+  { num: 30, title: "SEO Review", category: "seo", why: "Helps ensure each video is optimized for search and clarity.", prompt: `Please do an SEO review of the following YouTube video metadata for my [NICHE] channel targeting [AUDIENCE]:
+
+Title: [YOUR TITLE]
+Description: [YOUR DESCRIPTION]
+Tags: [YOUR TAGS]
+
+Please evaluate:
+1. Title: keyword placement, click appeal, character count
+2. Description: keyword density, readability, first 2 sentences
+3. Tags: relevance, variety, missing keywords
+4. Overall SEO score out of 10 with reasoning
+5. Top 3 specific improvements to make before publishing` },
+
+  { num: 31, title: "Editing Suggestions", category: "content", why: "Makes videos more engaging without replacing your editing software.", prompt: `I've recorded a [LENGTH]-minute YouTube video about [VIDEO TOPIC] for [AUDIENCE] in the [NICHE] niche. My editing style is [TONE]. Please suggest:
+1. Where to cut or tighten content to improve pacing
+2. Where to add B-roll footage and what to show
+3. Transition styles that suit my brand tone
+4. Where to add text overlays, graphics, or captions
+5. Music mood and energy level suggestions for different sections
+6. 3 editing techniques that perform well in the [NICHE] niche` },
+
+  { num: 32, title: "Shorts Creation", category: "growth", why: "Expands reach and creates more opportunities for discovery.", prompt: `I have a long-form YouTube video about [VIDEO TOPIC] that is [LENGTH] minutes long. It covers [BRIEF SUMMARY]. Please help me create YouTube Shorts from it:
+1. Identify 3–5 moments in the video that would make great Shorts
+2. Write a punchy hook for each Short (first 3 seconds)
+3. Suggest captions/text overlays for each Short
+4. Recommend the best aspect ratio and duration for each
+5. Write a title and hashtags for each Short
+6. Explain how to repurpose one long video into a week of Shorts content` },
+
+  { num: 33, title: "Social Media Posts", category: "growth", why: "Saves time promoting each new video across platforms.", prompt: `I just published a YouTube video titled [VIDEO TITLE] about [VIDEO TOPIC] on my [NICHE] channel. Please write promotional posts for:
+1. Instagram (caption + hashtags, visual description)
+2. Facebook (engaging post for a page or group)
+3. LinkedIn (professional angle, 150–200 words)
+4. X/Twitter (2 tweet options — one short, one thread starter)
+5. Threads (casual, conversational tone)
+For each: include a call to action to watch the video and match my [TONE] brand voice.` },
+
+  { num: 34, title: "Email Newsletter", category: "growth", why: "Builds a stronger relationship with your audience outside YouTube.", prompt: `Write an email newsletter announcing my new YouTube video titled [VIDEO TITLE] about [VIDEO TOPIC] to subscribers of my [NICHE] channel. My audience is [AUDIENCE] and my tone is [TONE]. The email should include:
+1. A compelling subject line (5 options)
+2. A personalized opening line
+3. A short summary of what the video covers and why they should watch
+4. 1–2 key takeaways or quotes from the video
+5. A clear CTA button/link text to watch the video
+6. A brief closing that feels personal and on-brand
+7. Total length: 150–250 words` },
+
+  { num: 35, title: "Community Posts", category: "growth", why: "Keeps subscribers engaged between video uploads.", prompt: `I run a [NICHE] YouTube channel called [CHANNEL NAME] for [AUDIENCE]. Please create 10 community post ideas to keep subscribers engaged between uploads:
+1. 3 poll ideas with 4 answer options each
+2. 2 quiz-style questions with answers
+3. 2 behind-the-scenes update posts
+4. 2 discussion question posts to drive comments
+5. 1 announcement-style post teasing an upcoming video
+For each post, write the full text ready to paste into YouTube Community tab. Match my [TONE] brand voice.` },
+
+  { num: 36, title: "Analytics Review", category: "growth", why: "Helps identify what's working and what should change.", prompt: `I run a [NICHE] YouTube channel called [CHANNEL NAME] targeting [AUDIENCE]. My channel goal is [GOAL]. Based on these recent analytics:
+- Average view duration: [X]%
+- Click-through rate: [X]%
+- Top performing video: [VIDEO]
+- Lowest performing video: [VIDEO]
+- Subscriber growth this month: [X]
+
+Please:
+1. Diagnose what the numbers suggest about my channel health
+2. Identify my biggest opportunity for improvement
+3. Recommend 3 specific changes to improve watch time
+4. Suggest how to replicate the success of my top video
+5. Provide a 30-day action plan based on these insights` },
+
+  { num: 37, title: "A/B Testing", category: "growth", why: "Helps improve click-through rates through experimentation.", prompt: `I want to A/B test my YouTube content for the [NICHE] niche targeting [AUDIENCE]. My next video is about [VIDEO TOPIC]. Please create:
+1. 3 title variations to test (different angles: curiosity, benefit, question)
+2. 3 thumbnail concept variations with different visual approaches
+3. 2 description opening paragraph variations
+4. Explain what variable each test is isolating
+5. Suggest how to determine a winner after testing
+6. Recommend which combination to start with and why` },
+
+  { num: 38, title: "Trend Research", category: "strategy", why: "Allows you to create timely content before trends peak.", prompt: `I run a [NICHE] YouTube channel for [AUDIENCE]. Please help me with trend research:
+1. What are the top 5 rising trends in the [NICHE] space right now?
+2. Which of these trends have strong YouTube search potential?
+3. Suggest 3 video ideas I could create around these trends immediately
+4. How can I identify trends early before they peak?
+5. What tools or methods do you recommend for ongoing trend monitoring?
+6. How should I balance trending content with evergreen content in my strategy?` },
+
+  { num: 39, title: "Sponsorship Preparation", category: "growth", why: "Makes it easier to secure brand partnerships as your channel grows.", prompt: `I run a [NICHE] YouTube channel called [CHANNEL NAME] targeting [AUDIENCE]. My channel currently has [SUBSCRIBER COUNT] subscribers and averages [VIEWS] views per video. Please help me:
+1. Write a one-page media kit outline with all key sections
+2. Draft a cold outreach email to a potential sponsor in the [NICHE] space
+3. Suggest 5 types of brands or companies that would be a natural fit
+4. Recommend my sponsorship pricing based on typical industry rates
+5. Write a 30–60 second sponsor read script template I can customize
+6. Give me tips on approaching my first brand deal professionally` },
+
+  { num: 40, title: "Long-Term Growth Strategy", category: "growth", why: "Supports continuous improvement and sustainable channel growth.", prompt: `I run a [NICHE] YouTube channel called [CHANNEL NAME] for [AUDIENCE]. My channel goal is [GOAL]. I've been publishing for [TIME PERIOD] and currently have [SUBSCRIBER COUNT] subscribers. Please help me build a long-term growth strategy:
+1. What are the top 3 levers I should pull to accelerate growth?
+2. Recommend a 90-day content and SEO plan
+3. Suggest ways to build audience outside of YouTube
+4. How should I evolve my content as my channel grows?
+5. What milestones should I aim for at 1K, 10K, and 100K subscribers?
+6. What are the most common mistakes channels in the [NICHE] space make at my stage?` }
+];
+
+const categories = {
+  strategy: "📋 Strategy & Planning",
+  branding: "🎨 Branding & Identity",
+  content: "🎬 Content Creation",
+  seo: "🔍 SEO & Metadata",
+  growth: "📈 Growth & Promotion"
+};
+
+let activeFilter = 'all';
+let _filledTemplates = null;
+
+function generatePrompts() {
+  const niche = document.getElementById('niche').value.trim() || '[YOUR NICHE]';
+  const audience = document.getElementById('audience').value.trim() || '[TARGET AUDIENCE]';
+  const goal = document.getElementById('goal').value.trim() || '[CHANNEL GOAL]';
+  const channelName = document.getElementById('channelName').value.trim() || '[CHANNEL NAME]';
+  const tone = document.getElementById('tone').value.trim() || '[CONTENT TONE]';
+  const frequency = document.getElementById('frequency').value.trim() || '[UPLOAD FREQUENCY]';
+  const context = document.getElementById('context').value.trim();
+
+  _filledTemplates = templates.map(t => ({
+    ...t,
+    filledPrompt: t.prompt
+      .replace(/\[NICHE\]/g, niche)
+      .replace(/\[AUDIENCE\]/g, audience)
+      .replace(/\[GOAL\]/g, goal)
+      .replace(/\[CHANNEL NAME\]/g, channelName)
+      .replace(/\[TONE\]/g, tone)
+      .replace(/\[FREQUENCY\]/g, frequency)
+      + (context ? `\n\nAdditional context: ${context}` : '')
+  }));
+
+  renderPrompts(_filledTemplates);
+  document.getElementById('prompts-section').style.display = 'block';
+  document.getElementById('prompts-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderPrompts(data) {
+  const out = document.getElementById('prompts-output');
+  const grouped = {};
+  data.forEach(t => {
+    if (activeFilter !== 'all' && t.category !== activeFilter) return;
+    if (!grouped[t.category]) grouped[t.category] = [];
+    grouped[t.category].push(t);
+  });
+
+  out.innerHTML = '';
+  Object.entries(grouped).forEach(([cat, items]) => {
+    const section = document.createElement('div');
+    section.className = 'category';
+    section.innerHTML = `<div class="category-label">${categories[cat]}</div>`;
+    items.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'prompt-card';
+      card.innerHTML = `
+        <div class="prompt-header">
+          <h3>${t.title}</h3>
+          <span class="num">#${t.num}</span>
+        </div>
+        <div class="why">💡 ${t.why}</div>
+        <div class="prompt-text">${escapeHtml(t.filledPrompt)}</div>
+        <button class="copy-btn" onclick="copyPrompt(this, \`${escapeForAttr(t.filledPrompt)}\`)">📋 Copy Prompt</button>
+      `;
+      section.appendChild(card);
+    });
+    out.appendChild(section);
+  });
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function escapeForAttr(str) {
+  return str.replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$/g,'\\$');
+}
+
+function copyPrompt(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '📋 Copy Prompt'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function filterCategory(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (_filledTemplates) renderPrompts(_filledTemplates);
+}
+</script>
+</body>
+</html>
